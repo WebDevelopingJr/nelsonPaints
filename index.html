@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nelson — Painter</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#" class="nav-logo">Nelson</a>
+    <nav class="nav-links">
+      <a href="#works">Works</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#works" class="mobile-link">Works</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <main>
+
+    <section class="hero" id="about">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-avatar">
+            <div class="avatar-placeholder">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                <circle cx="26" cy="20" r="11" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+                <path d="M8 46c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <p class="hero-eyebrow">Oil · Mixed media · Miami, FL</p>
+          <h1 class="hero-title">I'm a painter,<br/><em>and the canvas<br/>never lies.</em></h1>
+          <p class="hero-bio">Over 15 years working with oils and mixed media. My work explores light, texture, and the Latin American urban landscape.</p>
+          <div class="hero-actions">
+            <a href="#works"   class="btn-primary">View works</a>
+            <a href="#contact" class="btn-ghost">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-right" id="hero-id-main">
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="works">
+      <div class="gallery-top">
+        <h2 class="section-title">Works</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-inner">
+        <div>
+          <h2 class="contact-title">Interested<br/>in a piece?</h2>
+          <p class="contact-sub">Open commissions · Nationwide shipping · Certificate of authenticity included</p>
+        </div>
+        <div class="contact-details">
+          <a href="tel:+13054567890" class="contact-row">
+            <span class="contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.06 6.06l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </span>
+            <span>(305) 456-7890</span>
+          </a>
+          <a href="mailto:nelsonArt@gmail.com" class="contact-row">
+            <span class="contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <span>nelson@art.com</span>
+          </a>
+          <a href="https://instagram.com/marco.pinta" target="_blank" rel="noopener" class="contact-row">
+            <span class="contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </span>
+            <span>@nelsonpaint</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>© 2024 Nelson</span>
+    <span>Handmade, like the paintings.</span>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-body">
+        <div class="modal-img-wrap" id="modalImg"></div>
+        <div class="modal-info">
+          <div>
+            <p class="modal-category" id="modalCategory"></p>
+            <h2 class="modal-title"   id="modalTitle"></h2>
+            <p class="modal-desc"     id="modalDesc"></p>
+            <div class="modal-meta">
+              <div class="meta-row"><span class="meta-label">Year</span><span class="meta-val" id="modalYear"></span></div>
+              <div class="meta-row"><span class="meta-label">Dimensions</span><span class="meta-val" id="modalSize"></span></div>
+              <div class="meta-row"><span class="meta-label">Availability</span><span class="meta-val meta-avail" id="modalAvail"></span></div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-ghost" id="modalCloseBtn">Close</button>
+            <a class="btn-primary" href="#contact" id="modalContact">Inquire about price</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>

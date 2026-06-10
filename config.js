@@ -1,0 +1,2 @@
+export const SUPABASE_URL = 'https://snrbromvlihshqqnkral.supabase.co'
+export const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNucmJyb212bGloc2hxcW5rcmFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMzIxMzksImV4cCI6MjA5NjYwODEzOX0.sqv-19CFD0hAtGbtwqHEJER10rwCrPEKbla8s1JRYig'
