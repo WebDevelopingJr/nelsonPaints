@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,18 +14,18 @@
   <!-- LOGIN SCREEN -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
-      <p class="login-eyebrow">Panel de administración</p>
+      <p class="login-eyebrow">Admin panel</p>
       <h1 class="login-title">Nelson<em>.</em></h1>
       <div class="field">
-        <label for="loginEmail">Correo</label>
-        <input type="email" id="loginEmail" placeholder="correo@ejemplo.com" autocomplete="email" />
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="email@example.com" autocomplete="email" />
       </div>
       <div class="field">
-        <label for="loginPassword">Contraseña</label>
+        <label for="loginPassword">Password</label>
         <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
       </div>
       <p class="login-error" id="loginError"></p>
-      <button class="btn-primary" id="loginBtn">Entrar</button>
+      <button class="btn-primary" id="loginBtn">Sign in</button>
     </div>
   </div>
 
@@ -33,27 +33,27 @@
   <div class="admin-screen" id="adminScreen" style="display:none;">
     <header class="admin-header">
       <span class="admin-logo">Nelson <em>/ Admin</em></span>
-      <button class="btn-ghost-sm" id="logoutBtn">Cerrar sesión</button>
+      <button class="btn-ghost-sm" id="logoutBtn">Sign out</button>
     </header>
     <main class="admin-main">
       <div class="panel-top">
-        <h2 class="panel-title">Obras</h2>
-        <button class="btn-primary" id="openAddModal">+ Nueva obra</button>
+        <h2 class="panel-title">Works</h2>
+        <button class="btn-primary" id="openAddModal">+ New work</button>
       </div>
       <div class="table-wrap">
         <table class="paints-table">
           <thead>
             <tr>
-              <th>Imagen</th>
-              <th>Nombre</th>
-              <th>Año</th>
-              <th>Tamaño</th>
-              <th>Disponibilidad</th>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Year</th>
+              <th>Size</th>
+              <th>Availability</th>
               <th></th>
             </tr>
           </thead>
           <tbody id="tableBody">
-            <tr class="table-loading"><td colspan="6">Cargando...</td></tr>
+            <tr class="table-loading"><td colspan="6">Loading...</td></tr>
           </tbody>
         </table>
       </div>
@@ -64,7 +64,7 @@
   <div class="modal-backdrop" id="modalBackdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modalHeadTitle">Nueva obra</h3>
+        <h3 id="modalHeadTitle">New work</h3>
         <button class="modal-close" id="modalClose">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -74,27 +74,26 @@
 
         <!-- IMAGE UPLOAD -->
         <div class="field">
-          <label>Imagen</label>
+          <label>Image</label>
           <div class="img-upload-area" id="imgUploadArea">
             <div class="img-preview" id="imgPreview">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <p>Sin imagen</p>
+              <p>No image</p>
             </div>
             <div class="img-upload-btns">
               <button type="button" class="btn-upload" id="btnUploadFile">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Subir archivo
+                Upload file
               </button>
               <button type="button" class="btn-upload" id="btnCapture">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                Tomar foto
+                Take photo
               </button>
               <button type="button" class="btn-upload danger" id="btnRemoveImg" style="display:none;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
-                Quitar imagen
+                Remove image
               </button>
             </div>
-            <!-- inputs ocultos -->
             <input type="file" id="fileInput" accept="image/*" style="display:none;" />
             <input type="file" id="captureInput" accept="image/*" capture="environment" style="display:none;" />
           </div>
@@ -102,32 +101,32 @@
         </div>
 
         <div class="field">
-          <label for="fieldName">Nombre</label>
-          <input type="text" id="fieldName" placeholder="Ej: La Calle Ocho" />
+          <label for="fieldName">Name</label>
+          <input type="text" id="fieldName" placeholder="e.g. Calle Ocho" />
           <span class="field-error" id="errName"></span>
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="fieldYear">Año</label>
+            <label for="fieldYear">Year</label>
             <input type="text" id="fieldYear" placeholder="2024" />
             <span class="field-error" id="errYear"></span>
           </div>
           <div class="field">
-            <label for="fieldSize">Tamaño</label>
+            <label for="fieldSize">Size</label>
             <input type="text" id="fieldSize" placeholder="80 × 100 cm" />
           </div>
         </div>
         <div class="field">
-          <label for="fieldAvailable">Disponibilidad</label>
+          <label for="fieldAvailable">Availability</label>
           <select id="fieldAvailable">
-            <option value="available">Disponible</option>
-            <option value="sold">Vendida</option>
+            <option value="available">Available</option>
+            <option value="sold">Sold</option>
           </select>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn-ghost-sm" id="modalCancel">Cancelar</button>
-        <button class="btn-primary" id="modalSave">Guardar</button>
+        <button class="btn-ghost-sm" id="modalCancel">Cancel</button>
+        <button class="btn-primary" id="modalSave">Save</button>
       </div>
     </div>
   </div>
@@ -136,14 +135,14 @@
   <div class="modal-backdrop" id="confirmBackdrop" style="display:none;">
     <div class="modal-card modal-sm">
       <div class="modal-head">
-        <h3>Eliminar obra</h3>
+        <h3>Delete work</h3>
       </div>
       <div class="modal-body">
-        <p class="confirm-text">¿Estás seguro que quieres eliminar <strong id="confirmName"></strong>? Esta acción no se puede deshacer.</p>
+        <p class="confirm-text">Are you sure you want to delete <strong id="confirmName"></strong>? This action cannot be undone.</p>
       </div>
       <div class="modal-foot">
-        <button class="btn-ghost-sm" id="confirmCancel">Cancelar</button>
-        <button class="btn-danger" id="confirmDelete">Eliminar</button>
+        <button class="btn-ghost-sm" id="confirmCancel">Cancel</button>
+        <button class="btn-danger" id="confirmDelete">Delete</button>
       </div>
     </div>
   </div>

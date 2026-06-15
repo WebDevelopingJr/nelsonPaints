@@ -65,11 +65,11 @@ loginBtn.addEventListener('click', async () => {
   if (!email || !password) { loginError.textContent = 'Please enter email and password.'; return }
 
   loginBtn.disabled    = true
-  loginBtn.textContent = 'Entrando...'
+  loginBtn.textContent = 'Signing in...'
   const { error } = await supabase.auth.signInWithPassword({ email, password })
   loginBtn.disabled    = false
-  loginBtn.textContent = 'Entrar'
-  if (error) loginError.textContent = 'Correo o contraseña incorrectos.'
+  loginBtn.textContent = 'Sign in'
+  if (error) loginError.textContent = 'Incorrect email or password.'
 })
 
 loginPassword.addEventListener('keydown', e => { if (e.key === 'Enter') loginBtn.click() })
@@ -77,7 +77,7 @@ logoutBtn.addEventListener('click', () => supabase.auth.signOut())
 
 // ── TABLE ─────────────────────────────────────────────────
 async function loadPaintings() {
-  tableBody.innerHTML = '<tr class="table-loading"><td colspan="6">Cargando...</td></tr>'
+  tableBody.innerHTML = '<tr class="table-loading"><td colspan="6">Loading...</td></tr>'
 
   const { data, error } = await supabase
     .from('paints')
@@ -85,11 +85,11 @@ async function loadPaintings() {
     .order('created_at', { ascending: false })
 
   if (error) {
-    tableBody.innerHTML = '<tr class="table-loading"><td colspan="6">Error al cargar las obras.</td></tr>'
+    tableBody.innerHTML = '<tr class="table-loading"><td colspan="6">Failed to load works.</td></tr>'
     return
   }
   if (!data.length) {
-    tableBody.innerHTML = '<tr class="table-loading"><td colspan="6">No hay obras todavía. ¡Añade una!</td></tr>'
+    tableBody.innerHTML = '<tr class="table-loading"><td colspan="6">No works yet. Add one!</td></tr>'
     return
   }
 
@@ -127,7 +127,7 @@ async function loadPaintings() {
 }
 
 function badgeLabel(val) {
-  return { available: 'Aviable', sold: 'Sold'}[val] ?? val
+  return { available: 'Available', sold: 'Sold', loan: 'On loan' }[val] ?? val
 }
 
 // ── IMAGE UPLOAD UI ────────────────────────────────────────
@@ -139,7 +139,7 @@ captureInput.addEventListener('change', e => handleFileSelected(e.target.files[0
 
 function handleFileSelected(file) {
   if (!file) return
-  pendingFile = file
+  pendingFile      = file
   removeCurrentImg = false
   const url = URL.createObjectURL(file)
   setImgPreview(url)
@@ -158,7 +158,7 @@ function setImgPreview(url) {
 }
 
 btnRemoveImg.addEventListener('click', () => {
-  pendingFile = null
+  pendingFile      = null
   removeCurrentImg = true
   fileInput.value    = ''
   captureInput.value = ''
@@ -167,19 +167,19 @@ btnRemoveImg.addEventListener('click', () => {
 
 // ── MODAL OPEN / CLOSE ────────────────────────────────────
 function resetModal() {
-  fieldId.value = ''
-  fieldName.value = ''
-  fieldYear.value = ''
-  fieldSize.value = ''
+  fieldId.value        = ''
+  fieldName.value      = ''
+  fieldYear.value      = ''
+  fieldSize.value      = ''
   fieldAvailable.value = 'available'
-  errName.textContent = ''
-  errYear.textContent = ''
-  errImg.textContent = ''
-  pendingFile = null
-  currentImgUrl = null
-  removeCurrentImg = false
-  fileInput.value = ''
-  captureInput.value = ''
+  errName.textContent  = ''
+  errYear.textContent  = ''
+  errImg.textContent   = ''
+  pendingFile          = null
+  currentImgUrl        = null
+  removeCurrentImg     = false
+  fileInput.value      = ''
+  captureInput.value   = ''
   setImgPreview(null)
 }
 
@@ -230,23 +230,23 @@ modalSave.addEventListener('click', async () => {
   if (!valid) return
 
   modalSave.disabled    = true
-  modalSave.textContent = 'Guardando...'
+  modalSave.textContent = 'Saving...'
 
   // -- handle image --
   let pictureId = currentImgUrl  // mantener la existente por defecto
 
   if (pendingFile) {
     // subir nueva imagen a Storage
-    const ext = pendingFile.name.split('.').pop()
+    const ext      = pendingFile.name.split('.').pop()
     const filename = `${crypto.randomUUID()}.${ext}`
     const { error: uploadError } = await supabase.storage
       .from('paintings')
       .upload(filename, pendingFile, { upsert: false })
 
     if (uploadError) {
-      errImg.textContent    = 'Error al subir la imagen. Intenta de nuevo.'
+      errImg.textContent    = 'Failed to upload image. Please try again.'
       modalSave.disabled    = false
-      modalSave.textContent = id ? 'Guardar cambios' : 'Guardar'
+      modalSave.textContent = id ? 'Save changes' : 'Save'
       return
     }
 
@@ -271,10 +271,10 @@ modalSave.addEventListener('click', async () => {
   }
 
   modalSave.disabled    = false
-  modalSave.textContent = id ? 'Guardar cambios' : 'Guardar'
+  modalSave.textContent = id ? 'Save changes' : 'Save'
 
   if (error) {
-    errName.textContent = 'Error al guardar. Intenta de nuevo.'
+    errName.textContent = 'Failed to save. Please try again.'
     return
   }
 
@@ -303,14 +303,14 @@ confirmDelete.addEventListener('click', async () => {
   if (!deleteTarget) return
 
   confirmDelete.disabled    = true
-  confirmDelete.textContent = 'Eliminando...'
+  confirmDelete.textContent = 'Deleting...'
 
   const { error } = await supabase.from('paints').delete().eq('id', deleteTarget.id)
 
   confirmDelete.disabled    = false
-  confirmDelete.textContent = 'Eliminar'
+  confirmDelete.textContent = 'Delete'
 
-  if (error) { alert('Error al eliminar. Intenta de nuevo.'); return }
+  if (error) { alert('Failed to delete. Please try again.'); return }
 
   closeConfirm()
   loadPaintings()
